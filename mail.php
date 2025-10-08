@@ -4,16 +4,18 @@ use PHPMailer\PHPMailer\Exception;
 
 require 'vendor/autoload.php';
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $name = $_POST['contactName'] ?? '';
-    $email = $_POST['contactEmail'] ?? '';
-    $message = $_POST['contactMessage'] ?? '';
+// Load sensitive info from config
+$config = include 'config.php';
+$adminEmail = $config['adminEmail'];
+$appPassword = $config['appPassword'];
 
-    $adminEmail = 'developerszain250@gmail.com'; // your Gmail
-    $appPassword = 'wqqc preo wilp oquo';    // your app password
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name = htmlspecialchars($_POST['contactName'] ?? '');
+    $email = filter_var($_POST['contactEmail'] ?? '', FILTER_SANITIZE_EMAIL);
+    $message = htmlspecialchars($_POST['contactMessage'] ?? '');
 
     try {
-        // 1️⃣ --- EMAIL TO ADMIN (you) ---
+        // --- EMAIL TO ADMIN ---
         $mail = new PHPMailer(true);
         $mail->isSMTP();
         $mail->Host       = 'smtp.gmail.com';
@@ -24,7 +26,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $mail->Port       = 587;
 
         $mail->setFrom($adminEmail, 'Portfolio Contact Form');
-        $mail->addAddress($adminEmail); // you get this mail
+        $mail->addAddress($adminEmail);
         $mail->addReplyTo($email, $name);
         $mail->isHTML(true);
         $mail->Subject = "📩 New Contact Message from $name";
@@ -36,7 +38,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         ";
         $mail->send();
 
-        // 2️⃣ --- AUTO REPLY TO USER ---
+        // --- AUTO REPLY TO USER ---
         $autoReply = new PHPMailer(true);
         $autoReply->isSMTP();
         $autoReply->Host       = 'smtp.gmail.com';
@@ -47,7 +49,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $autoReply->Port       = 587;
 
         $autoReply->setFrom($adminEmail, 'Muhammad Zain - Portfolio');
-        $autoReply->addAddress($email); // ✅ user email here
+        $autoReply->addAddress($email);
         $autoReply->isHTML(true);
         $autoReply->Subject = "✅ Thank You for Contacting Me!";
         $autoReply->Body = "

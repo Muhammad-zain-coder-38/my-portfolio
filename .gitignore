@@ -3,6 +3,8 @@ vendor/phpmailer/phpmailer/
 
 # Ignore Composer vendor folder (except PHPMailer if you want)
 vendor/
+/config.php
+
 
 # Ignore OS files
 .DS_Store
