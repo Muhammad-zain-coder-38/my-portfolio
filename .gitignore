@@ -1,0 +1,22 @@
+# Ignore PHPMailer library
+vendor/phpmailer/phpmailer/
+
+# Ignore Composer vendor folder (except PHPMailer if you want)
+vendor/
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore IDE/editor files
+*.idea/
+*.vscode/
+*.sublime-workspace
+*.sublime-project
+
+# Ignore log files
+*.log
+
+# Ignore cache/temp files
+tmp/
+cache/
